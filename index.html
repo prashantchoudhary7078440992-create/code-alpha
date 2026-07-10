@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage India - Explore Historical Monuments</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-monument"></i>
+                <span>Swadeshi Tourist Buddy</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#monuments">Monuments</a></li>
+                <li><a href="#safety">Safety Guide</a></li>
+                <li><a href="#sos">SOS</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover Incredible India</h1>
+            <p>Experience India like never before with guides, navigation and emergency assistance at your fingertips.</p>
+            <div>
+                <button class="cta-button" onclick="scrollToSection('monuments')">
+                    <i class="fas fa-location-arrow"></i>
+                    Start Exploring
+                </button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hanging-monuments">
+                <div class="monument-hanging" onclick="showDistance('taj-mahal')">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Taj_Mahal_2%2C_Agra%2C_India.jpg/400px-Taj_Mahal_2%2C_Agra%2C_India.jpg" alt="Taj Mahal" class="hanging-img">
+                    <span class="monument-label">Taj Mahal</span>
+                </div>
+                <div class="monument-hanging" onclick="showDistance('red-fort')">
+                    <img src="https://lp-cms-production.imgix.net/2025-04/shutterstock418380280.jpg?auto=format,compress&q=72&w=400&h=300&fit=crop" alt="Red Fort" class="hanging-img">
+                    <span class="monument-label">Red Fort</span>
+                </div>
+                <div class="monument-hanging" onclick="showDistance('qutub-minar')">
+                    <img src="https://cdn-ijnhp.nitrocdn.com/pywIAllcUPgoWDXtkiXtBgvTOSromKIg/assets/images/optimized/rev-5794eaa/www.jaypeehotels.com/blog/wp-content/uploads/2023/11/Blog-5.jpg" alt="Qutub Minar" class="hanging-img">
+                    <span class="monument-label">Qutub Minar</span>
+                </div>
+                <div class="monument-hanging" onclick="showDistance('gateway-india')">
+                    <img src="https://s7ap1.scene7.com/is/image/incredibleindia/gateway-of-india-mumbai-maharashtra-2-attr-hero?qlt=82&ts=1742162842869&w=400&h=300" alt="Gateway of India" class="hanging-img">
+                    <span class="monument-label">Gateway of India</span>
+                </div>
+                <div class="monument-hanging" onclick="showDistance('hawa-mahal')">
+                    <img src="https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=400&h=300&q=80" alt="Hawa Mahal" class="hanging-img">
+                    <span class="monument-label">Hawa Mahal</span>
+                </div>
+                <div class="monument-hanging" onclick="showDistance('golden-temple')">
+                    <img src="https://static.toiimg.com/thumb/65022743.cms?resizemode=75&width=400&height=300" alt="Golden Temple" class="hanging-img">
+                    <span class="monument-label">Golden Temple</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monuments Section -->
+    <section id="monuments" class="monuments-section">
+        <div class="container">
+            <h2>Famous Monuments & Historical Places</h2>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search monuments...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="monuments-grid" id="monumentsGrid">
+                <!-- Monuments will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Guide Section -->
+    <section id="safety" class="safety-section">
+        <div class="container">
+            <h2>Travel Safety Guide</h2>
+            <div class="safety-grid">
+                <div class="safety-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Emergency Contacts</h3>
+                    <p>Police: 100 | Ambulance: 108 | Tourist Helpline: 1800-11-1363</p>
+                </div>
+                <div class="safety-card">
+                    <i class="fas fa-map"></i>
+                    <h3>Navigation Tips</h3>
+                    <p>Download offline maps, carry physical maps as backup</p>
+                </div>
+                <div class="safety-card">
+                    <i class="fas fa-sun"></i>
+                    <h3>Weather Awareness</h3>
+                    <p>Check weather forecasts, carry appropriate clothing</p>
+                </div>
+                <div class="safety-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Group Travel</h3>
+                    <p>Travel in groups when possible, inform others of your plans</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOS Section -->
+    <section id="sos" class="sos-section">
+        <div class="container">
+            <h2>Emergency SOS</h2>
+            <div class="sos-content">
+                <div class="sos-card emergency">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Emergency Alert</h3>
+                    <p>Send your location to emergency contacts</p>
+                    <button class="sos-button" onclick="sendSOS()">
+                        <i class="fas fa-sos"></i>
+                        Send SOS
+                    </button>
+                </div>
+                <div class="sos-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Quick Dial</h3>
+                    <div class="quick-dial">
+                        <button onclick="callEmergency('100')">Police: 100</button>
+                        <button onclick="callEmergency('108')">Ambulance: 108</button>
+                        <button onclick="callEmergency('101')">Fire: 101</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Swadeshi Tourist Buddy</h3>
+                    <p>Discover the rich cultural heritage of India through our interactive platform.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#monuments">Monuments</a></li>
+                        <li><a href="#safety">Safety Guide</a></li>
+                        <li><a href="#sos">Emergency</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Tourist Helpline: 1800-11-1363</p>
+                    <p>Email: info@swadeshitouristbuddy.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Swadeshi Tourist Buddy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Distance Modal -->
+    <div id="distanceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDistanceModal()">&times;</span>
+            <h3 id="distanceModalTitle">Distance Information</h3>
+            <div id="distanceContent">
+                <!-- Distance information will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
